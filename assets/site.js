@@ -2,6 +2,13 @@
 (function () {
   document.documentElement.classList.add('js');
 
+  // 底层漂移色团（液态玻璃的磨砂背景）
+  var orbs = document.createElement('div');
+  orbs.className = 'bg-orbs';
+  orbs.setAttribute('aria-hidden', 'true');
+  orbs.innerHTML = '<i></i><i></i><i></i>';
+  document.body.prepend(orbs);
+
   var RELEASE = 'https://github.com/luckbubby2014/liangbandao/releases/download/v0.3.2/';
   var ICON_PC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
   var ICON_MAC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>';

@@ -194,3 +194,79 @@ footer a:hover { color: var(--ink); }
 .lightbox.is-open { display: flex; }
 .lightbox img { max-width: 100%; max-height: 92vh; border-radius: var(--radius); }
 .lightbox-close { position: fixed; top: 16px; right: 22px; background: none; border: none; color: #f0eee6; font-size: 26px; cursor: pointer; }
+
+/* ---------- v4：液态玻璃 + 动效细节 ---------- */
+/* 底层漂移色团：让玻璃有东西可磨砂 */
+.bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-orbs i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45; }
+.bg-orbs i:nth-child(1) { width: 44vw; height: 44vw; left: -10vw; top: -14vw; background: #e9c6a6; animation: drift1 36s ease-in-out infinite alternate; }
+.bg-orbs i:nth-child(2) { width: 32vw; height: 32vw; right: -8vw; top: 18vh; background: #d3dcc6; animation: drift2 44s ease-in-out infinite alternate; }
+.bg-orbs i:nth-child(3) { width: 38vw; height: 38vw; left: 28vw; bottom: -20vw; background: #ecdfbe; animation: drift3 52s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(7vw, 10vh) scale(1.18); } }
+@keyframes drift2 { to { transform: translate(-6vw, 12vh) scale(1.1); } }
+@keyframes drift3 { to { transform: translate(5vw, -9vh) scale(1.22); } }
+
+/* 玻璃：半透明 + 背景磨砂 */
+.topnav { background: rgba(250, 249, 245, .6); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); }
+.card, .feature-card, .news-card, .archive-item, .shot, .hero-shot {
+  background: rgba(255, 255, 255, .58);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+.meta-chips span, .btn--ghost, .dl-item, .form-card textarea, .form-card select, .form-card input[type="text"] {
+  background: rgba(255, 255, 255, .5);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+}
+.nav-cta { background: rgba(255, 255, 255, .5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.dl-panel {
+  background: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(32px) saturate(1.7);
+  -webkit-backdrop-filter: blur(32px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 30px 70px -35px rgba(45, 38, 28, .45), 0 1px 0 rgba(255, 255, 255, .8) inset;
+}
+
+/* 动效：入场 */
+.hero-grid > *:nth-child(1) { transition-delay: .04s; }
+.hero-grid > *:nth-child(2) { transition-delay: .16s; }
+.feature-grid > [data-reveal]:nth-child(2) { transition-delay: .07s; }
+.feature-grid > [data-reveal]:nth-child(3) { transition-delay: .14s; }
+.feature-grid > [data-reveal]:nth-child(4) { transition-delay: .05s; }
+.feature-grid > [data-reveal]:nth-child(5) { transition-delay: .12s; }
+.feature-grid > [data-reveal]:nth-child(6) { transition-delay: .19s; }
+.news-grid > [data-reveal]:nth-child(2) { transition-delay: .08s; }
+.news-grid > [data-reveal]:nth-child(3) { transition-delay: .16s; }
+.faq-list > [data-reveal]:nth-child(2) { transition-delay: .05s; }
+.faq-list > [data-reveal]:nth-child(3) { transition-delay: .1s; }
+.faq-list > [data-reveal]:nth-child(4) { transition-delay: .15s; }
+.faq-list > [data-reveal]:nth-child(5) { transition-delay: .2s; }
+.faq-list > [data-reveal]:nth-child(6) { transition-delay: .25s; }
+
+/* 动效：弹窗与灯箱弹性入场 */
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.95); } to { opacity: 1; transform: none; } }
+.dl-modal.is-open .dl-panel { animation: pop .5s cubic-bezier(.3, 1.4, .4, 1) both; }
+.lightbox.is-open img { animation: pop .4s cubic-bezier(.3, 1.3, .4, 1) both; }
+.dl-modal, .lightbox { transition: background .25s ease; }
+
+/* 动效：微交互 */
+.btn { transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+.btn:active { transform: scale(.96); }
+.btn--clay { position: relative; overflow: hidden; }
+.btn--clay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.28) 50%, transparent 58%); transform: translateX(-130%); transition: transform .55s ease; }
+.btn--clay:hover::after { transform: translateX(130%); }
+.feature-card, .news-card, .dl-item, .card { transition: border-color .25s ease, background .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+.feature-card:hover, .news-card:hover, .dl-item:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.shot img, .news-card img, .hero-shot img { transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.shot:hover img, .news-card:hover img, .hero-shot:hover img { transform: scale(1.03); }
+.faq-list .card h3 .q-mark { transition: color .3s ease; }
+.faq-list .card:hover h3 .q-mark { color: var(--clay); }
+.news-date { transition: background .25s ease; }
+.news-card:hover .news-date { background: #f3e0d2; }
+
+/* 动效：尊重系统减弱设置 */
+@media (prefers-reduced-motion: reduce) {
+  .bg-orbs i { animation: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
