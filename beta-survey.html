@@ -4,55 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>封测问卷 | 《两班倒》</title>
-<style>
-body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#0b101a;color:#c8d4e8;line-height:1.9;max-width:720px;margin:0 auto;padding:50px 24px}
-h1{font-family:"KaiTi",serif;letter-spacing:.2em;color:#ffce7a;font-size:26px}
-p.tip{font-size:14px;color:#8896ac}
-.q{background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;padding:14px 20px;margin:12px 0;font-size:15px}
-.q b{color:#dfeeff}
-textarea,input[type=text]{width:100%;background:#0b101a;color:#dfeeff;border:1px solid #ffffff22;border-radius:8px;padding:10px 14px;font-family:inherit;font-size:14px;margin-top:6px}
-select{background:#0b101a;color:#dfeeff;border:1px solid #ffffff22;border-radius:8px;padding:8px 12px;font-family:inherit;margin-top:6px}
-button{margin-top:18px;padding:12px 30px;background:#3d6a8f;color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-family:inherit}
-button:hover{transform:translateY(-2px)}
-#result{margin-top:16px;display:none}
-#result textarea{height:220px}
-a{color:#9fc4ff}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<h1>《两班倒》封测问卷</h1>
-<p class="tip">约 3 分钟。本页纯静态、不联网、不上传任何数据——填完后点"生成反馈"，复制发到评论区（giscus）或邮件即可。</p>
 
-<div class="q"><b>1. 你玩到了哪里？</b><br>
-<select id="q1"><option>第一章</option><option>第二章</option><option>第三章</option><option>第四章</option><option>第五章</option><option>第六章/结局</option><option>全结局</option></select></div>
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span>两班倒</a>
+    <nav>
+      <a href="index.html#about">故事</a>
+      <a href="index.html#download">下载</a>
+      <a href="index.html#comments">玩家评论</a>
+      <a href="news.html">新鲜事</a>
+    </nav>
+  </div>
+</header>
 
-<div class="q"><b>2. 总时长大约？</b><br>
-<select id="q2"><option>不到1小时</option><option>1–2小时</option><option>2–3小时</option><option>3小时以上</option></select></div>
+<div class="page">
+  <div class="eyebrow">BETA SURVEY · 约 3 分钟</div>
+  <h1>封测问卷</h1>
+  <p class="lede" style="margin-bottom:36px">本页纯静态、不联网、不上传任何数据——填完后点"生成反馈"，复制发到<a href="index.html#comments">评论区</a>即可。</p>
 
-<div class="q"><b>3. 最打动你的一幕？（没有就写没有，这很重要）</b>
-<textarea id="q3" placeholder="例如：陈叔的排班簿那一夜 / 替老周写给女儿的便签 / 结局替班……"></textarea></div>
+  <div class="card form-card"><label>1. 你玩到了哪里？</label>
+    <select id="q1"><option>第一章</option><option>第二章</option><option>第三章</option><option>第四章</option><option>第五章</option><option>第六章/结局</option><option>全结局</option></select></div>
 
-<div class="q"><b>4. 哪里让你想弃坑 / 觉得无聊 / 没看懂？</b>
-<textarea id="q4" placeholder="具体到章节和场景，越具体越有用"></textarea></div>
+  <div class="card form-card"><label>2. 总时长大约？</label>
+    <select id="q2"><option>不到1小时</option><option>1–2小时</option><option>2–3小时</option><option>3小时以上</option></select></div>
 
-<div class="q"><b>5. 字条解谜的难度感受？</b><br>
-<select id="q5"><option>太简单</option><option>刚好</option><option>偶尔卡住</option><option>卡住很烦</option></select></div>
+  <div class="card form-card"><label>3. 最打动你的一幕？（没有就写没有，这很重要）</label>
+    <textarea id="q3" placeholder="例如：陈叔的排班簿那一夜 / 替老周写给女儿的便签 / 结局替班……"></textarea></div>
 
-<div class="q"><b>6. 你达成了哪个结局？（可剧透，仅开发者可见渠道）</b>
-<textarea id="q6" placeholder="同框 / 退回的愿望 / 替班 / 第三班 / 没打完"></textarea></div>
+  <div class="card form-card"><label>4. 哪里让你想弃坑 / 觉得无聊 / 没看懂？</label>
+    <textarea id="q4" placeholder="具体到章节和场景，越具体越有用"></textarea></div>
 
-<div class="q"><b>7. 愿意为这个游戏付多少钱？</b><br>
-<select id="q7"><option>免费才玩</option><option>¥10以内</option><option>¥10–30</option><option>¥30以上</option></select></div>
+  <div class="card form-card"><label>5. 字条解谜的难度感受？</label>
+    <select id="q5"><option>太简单</option><option>刚好</option><option>偶尔卡住</option><option>卡住很烦</option></select></div>
 
-<div class="q"><b>8. 想对开发者说的话（随便写）</b>
-<textarea id="q8" placeholder="什么都可以"></textarea></div>
+  <div class="card form-card"><label>6. 你达成了哪个结局？（可剧透，仅开发者可见渠道）</label>
+    <textarea id="q6" placeholder="同框 / 退回的愿望 / 替班 / 第三班 / 没打完"></textarea></div>
 
-<button onclick="gen()">生成反馈文本</button>
-<div id="result">
-  <textarea id="out" readonly></textarea>
-  <p class="tip">① 点文本框全选复制 → 发到<a href="index.html#comments">官网评论区</a>；② 或点下面按钮下载成文件发给开发者。</p>
-  <button onclick="dl()">下载为 txt</button>
+  <div class="card form-card"><label>7. 愿意为这个游戏付多少钱？</label>
+    <select id="q7"><option>免费才玩</option><option>¥10以内</option><option>¥10–30</option><option>¥30以上</option></select></div>
+
+  <div class="card form-card"><label>8. 想对开发者说的话（随便写）</label>
+    <textarea id="q8" placeholder="什么都可以"></textarea></div>
+
+  <div class="btn-row"><button class="btn btn--clay" onclick="gen()">生成反馈文本</button></div>
+
+  <div id="result" style="margin-top:20px;display:none">
+    <textarea id="out" readonly style="min-height:220px"></textarea>
+    <p class="lede" style="font-size:14px;margin-top:12px">① 点文本框全选复制 → 发到<a href="index.html#comments">官网评论区</a>；② 或点下面按钮下载成文件发给开发者。</p>
+    <div class="btn-row"><button class="btn btn--ghost" onclick="dl()">下载为 txt</button></div>
+  </div>
+
+  <p class="backline"><a href="index.html">← 返回官网首页</a></p>
 </div>
+
+<footer>
+  <div class="wrap">
+    <p>《两班倒》Two Shifts · 本页不上传任何数据</p>
+  </div>
+</footer>
 
 <script>
 function gen(){
