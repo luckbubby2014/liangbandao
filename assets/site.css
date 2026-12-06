@@ -270,3 +270,50 @@ footer a:hover { color: var(--ink); }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ---------- v5：细节打磨 ---------- */
+::selection { background: #f0d2c5; color: var(--ink); }
+html { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 5px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 品牌点：轻呼吸 */
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--clay); animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.82); } }
+
+/* 导航链接：细下划线从左滑入 */
+.topnav nav a:not(.nav-cta) { background-image: linear-gradient(var(--clay), var(--clay)); background-repeat: no-repeat; background-size: 0% 1px; background-position: 0 100%; padding-bottom: 3px; transition: background-size .3s ease, color .2s ease; }
+.topnav nav a:not(.nav-cta):hover { background-size: 100% 1px; }
+.topnav nav a[aria-current="page"] { background-size: 100% 1px; background-image: linear-gradient(var(--line-strong), var(--line-strong)); }
+
+/* 顶栏滚动后轻微收紧 */
+.topnav { transition: background .3s ease, border-color .3s ease; }
+.topnav.scrolled { background: rgba(250, 249, 245, .82); }
+
+/* 下载行箭头滑动 */
+.dl-item .dl-arrow { transition: transform .25s cubic-bezier(.22,1,.36,1), color .25s ease; }
+.dl-item:hover .dl-arrow { transform: translateX(4px); color: var(--clay); }
+
+/* 墨色区：一团暖光晕，不让黑底死板 */
+.section--ink { position: relative; overflow: hidden; }
+.section--ink::before { content: ""; position: absolute; right: -12%; top: -40%; width: 55%; height: 180%; background: radial-gradient(closest-side, rgba(201, 100, 66, .28), transparent 70%); pointer-events: none; }
+.section--ink::after { content: ""; position: absolute; left: -10%; bottom: -50%; width: 45%; height: 160%; background: radial-gradient(closest-side, rgba(108, 141, 166, .2), transparent 70%); pointer-events: none; }
+.section--ink .wrap { position: relative; z-index: 1; }
+
+/* 全站极轻颗粒：呼应游戏里的胶片颗粒 */
+.grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .032; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* 大标题逐行渐显（打字机之外的克制版） */
+.hero h1 .ln { display: block; overflow: hidden; }
+.hero h1 .ln span { display: inline-block; animation: lineUp .9s cubic-bezier(.22,1,.36,1) both; }
+.hero h1 .ln:nth-child(2) span { animation-delay: .12s; }
+@keyframes lineUp { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 区头 eyebrow 前的小横线 */
+.eyebrow::before { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--line-strong); vertical-align: middle; margin-right: 10px; }
+
+/* 弹窗打开时锁定背景滚动 */
+body.modal-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .brand .dot { animation: none; } .hero h1 .ln span { animation: none; } }

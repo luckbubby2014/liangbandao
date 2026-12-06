@@ -9,6 +9,18 @@
   orbs.innerHTML = '<i></i><i></i><i></i>';
   document.body.prepend(orbs);
 
+  // 全站极轻颗粒（呼应游戏的胶片颗粒）
+  var grain = document.createElement('div');
+  grain.className = 'grain';
+  grain.setAttribute('aria-hidden', 'true');
+  document.body.prepend(grain);
+
+  // 顶栏滚动收紧 + 弹窗滚动锁
+  var nav = document.querySelector('.topnav');
+  window.addEventListener('scroll', function () {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
   var RELEASE = 'https://github.com/luckbubby2014/liangbandao/releases/download/v0.3.2/';
   var ICON_PC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
   var ICON_MAC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>';
@@ -40,8 +52,8 @@
     '</div>';
   document.body.appendChild(modal);
 
-  function open() { modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); }
-  function close() { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); }
+  function open() { modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open'); }
+  function close() { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('modal-open'); }
 
   document.querySelectorAll('[data-download]').forEach(function (el) {
     el.addEventListener('click', function (e) { e.preventDefault(); open(); });
