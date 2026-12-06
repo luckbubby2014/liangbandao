@@ -21,13 +21,13 @@
     if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
   }, { passive: true });
 
-  var RELEASE = 'https://github.com/luckbubby2014/liangbandao/releases/download/v0.3.3/';
+  var RELEASE = 'https://github.com/luckbubby2014/liangbandao/releases/download/v0.3.4/';
   var ICON_PC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
   var ICON_MAC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>';
   var ITEMS = [
-    { ic: ICON_PC, name: 'Windows 64 位', meta: 'v0.3.3 · 2026-12-06 · 约 110 MB · zip', url: RELEASE + 'liangbandao-v0.3.3-win64.zip' },
-    { ic: ICON_MAC, name: 'macOS（Apple Silicon）', meta: 'v0.3.3 · 2026-12-06 · 约 94 MB · zip · M 系列芯片', url: RELEASE + 'liangbandao-v0.3.3-mac-arm64.zip' },
-    { ic: ICON_MAC, name: 'macOS（Intel 芯片）', meta: 'v0.3.3 · 2026-12-06 · 约 95 MB · zip · Intel 机型', url: RELEASE + 'liangbandao-v0.3.3-mac-x64.zip' }
+    { ic: ICON_PC, name: 'Windows 64 位', meta: 'v0.3.4 · 2026-12-07 · 约 110 MB · zip', url: RELEASE + 'liangbandao-v0.3.4-win64.zip' },
+    { ic: ICON_MAC, name: 'macOS（Apple Silicon）', meta: 'v0.3.4 · 2026-12-07 · 约 94 MB · zip · M 系列芯片', url: RELEASE + 'liangbandao-v0.3.4-mac-arm64.zip' },
+    { ic: ICON_MAC, name: 'macOS（Intel 芯片）', meta: 'v0.3.4 · 2026-12-07 · 约 95 MB · zip · Intel 机型', url: RELEASE + 'liangbandao-v0.3.4-mac-x64.zip' }
   ];
 
   var modal = document.createElement('div');
@@ -37,7 +37,7 @@
   modal.innerHTML =
     '<div class="dl-panel" role="dialog" aria-modal="true" aria-label="选择下载版本">' +
     '<button class="dl-close" aria-label="关闭">×</button>' +
-    '<div class="eyebrow">DOWNLOAD · v0.3.3</div>' +
+    '<div class="eyebrow">DOWNLOAD · v0.3.4</div>' +
     '<h3>选择你的系统</h3>' +
     '<p class="dl-sub">三个版本内容完全相同，只是芯片架构不同。不确定自己的 Mac 是哪种？点左上角  → 关于本机 → 看“芯片”一行。</p>' +
     '<div class="dl-list">' +
